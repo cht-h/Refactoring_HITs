@@ -1,3 +1,8 @@
+function getReplyAuthorName(product, commentId) {
+    var replyTo = product.comments[commentId].reply_to;
+    return product.comments[replyTo].authors_name;
+}
+
 function commentCreate(id, product) {
 	let commentDiv = document.createElement('div');
 	commentDiv.setAttribute('id', id);
@@ -31,7 +36,7 @@ function commentCreate(id, product) {
 	commentWrapper.appendChild(commentButton);
 
 	if (product.comments[id].reply_to != null) {
-		commentP.textContent = product.comments[product.comments[id].reply_to].authors_name + ', ' + commentP.textContent;
+		commentP.textContent = getReplyAuthorName(product, id) + ', ' + commentP.textContent;
 		var replyComment = document.createElement('div');
 		replyComment.className = "inner-comments";
 		commentMainDiv = document.getElementById(product.comments[id].reply_to);
