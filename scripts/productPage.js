@@ -25,58 +25,24 @@ function productInit(product) {
 	var productPrice = document.getElementById('product-price');
 	productPrice.innerHTML = "Цена: " + product.price;
 
-	if (product.width != null) {
-		var productWidth = document.getElementsByClassName('param-width');
-		for (var i = 0; i < productWidth.length; i++) {
-			productWidth[i].innerHTML = product.width + "мм";
-		}
-	}
-	if (product.height != null) {
-		var productHeight = document.getElementsByClassName('param-height');
-		for (var i = 0; i < productHeight.length; i++) {
-			productHeight[i].innerHTML = product.height + "мм";
-		}
-	}
-	if (product.depth != null) {
-		var productDepth = document.getElementsByClassName('param-depth');
-		for (var i = 0; i < productDepth.length; i++) {
-			productDepth[i].innerHTML = product.depth + "мм";
-		}
-	}
-	if (product.weight != null) {
-		var productWeight = document.getElementsByClassName('param-weight');
-		for (var i = 0; i < productWeight.length; i++) {
-			productWeight[i].innerHTML = product.weight + "гм";
-		}
-	}
-	if (product.material != null) {
-		var productMaterial = document.getElementsByClassName('param-material');
-		for (var i = 0; i < productMaterial.length; i++) {
-			productMaterial[i].innerHTML = product.material;
-		}
-	}
-	if (product.colour != null) {
-		var productColour = document.getElementsByClassName('param-colour');
-		for (var i = 0; i < productColour.length; i++) {
-			productColour[i].innerHTML = product.colour;
-		}
-	}
-	if (product.gender != null) {
-		var productGender = document.getElementsByClassName('param-gender');
-		for (var i = 0; i < productGender.length; i++) {
-			productGender[i].innerHTML = product.gender;
-		}
-	}
-	if (product.mechanism != null) {
-		var productMechanism = document.getElementsByClassName('param-mechanism');
-		for (var i = 0; i < productMechanism.length; i++) {
-			productMechanism[i].innerHTML = product.mechanism;
-		}
-	}
-	if (product.country != null) {
-		var productCountry = document.getElementsByClassName('param-country');
-		for (var i = 0; i < productCountry.length; i++) {
-			productCountry[i].innerHTML = product.country;
+	var params = [
+		{ field: 'width',     unit: 'мм' },
+		{ field: 'height',    unit: 'мм' },
+		{ field: 'depth',     unit: 'мм' },
+		{ field: 'weight',    unit: 'гм' },
+		{ field: 'material',  unit: '' },
+		{ field: 'colour',    unit: '' },
+		{ field: 'gender',    unit: '' },
+		{ field: 'mechanism', unit: '' },
+		{ field: 'country',   unit: '' }
+	];
+
+	for (var p of params) {
+		if (product[p.field] != null) {
+			var els = document.getElementsByClassName('param-' + p.field);
+			for (var i = 0; i < els.length; i++) {
+				els[i].innerHTML = product[p.field] + p.unit;
+			}
 		}
 	}
 
