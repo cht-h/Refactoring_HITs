@@ -11,7 +11,6 @@ function init2slider(idX, btwX, btn1X, btn2X, input1, input2) {
             var min=inpt1.min;
   					var max=inpt1.max;
     
-    /*init*/
     var sliderCoords = getCoords(slider);
     button1.style.marginLeft = '0px';
     button2.style.marginLeft = (slider.offsetWidth-button1.offsetWidth) + '230px';
@@ -87,7 +86,6 @@ function init2slider(idX, btwX, btn1X, btn2X, input1, input2) {
               }
     };
   
-    /*mouse*/
     button1.onmousedown = function(evt) {       
         var sliderCoords = getCoords(slider);
         var betweenCoords = getCoords(between); 
