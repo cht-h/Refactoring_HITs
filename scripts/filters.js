@@ -219,7 +219,3 @@ $('.checkbox').on('click', function() {
 $(document).on('click', '.filter-cross', function() {
     removeElementAtCheckedFiltersList($(this), productFilters);
 });
-
-
-//filtering(filters,filteredArr); <--- вызов функции с передачей фильтра и массива для сортировки
-//filteringReset(filteredArr); <--- вызов функции с передачей фильтра и массива для сортировки
