@@ -152,67 +152,14 @@ $('#cardLength1, #cardLength2, #cardLength3').on('click', function() {
 });
 
 $('.checkbox').on('click', function() {
-    var checkboxName = $(this).attr('name');
-
-    switch(checkboxName) {
-        case 'brand[]':
-            productFilters.brand = [];
-            $("input[name='brand[]']").each(function () {
-                if ($(this).is(":checked")) {
-                    productFilters.brand.push($(this).val());
-                }
-            });
-            break;
-        case 'gender[]':
-            productFilters.gender = [];
-            $("input[name='gender[]']").each(function () {
-                if ($(this).is(":checked")) {
-                    productFilters.gender.push($(this).val());
-                }
-            });
-            break;
-        case 'mechanism[]':
-            productFilters.mechanism = [];
-            $("input[name='mechanism[]']").each(function () {
-                if ($(this).is(":checked")) {
-                    productFilters.mechanism.push($(this).val());
-                }
-            });
-            break;
-        case 'colour[]':
-            productFilters.colour = [];
-            $("input[name='colour[]']").each(function () {
-                if ($(this).is(":checked")) {
-                    productFilters.colour.push($(this).val());
-                }
-            });
-            break;
-        case 'material[]':
-            productFilters.material = [];
-            $("input[name='material[]']").each(function () {
-                if ($(this).is(":checked")) {
-                    productFilters.material.push($(this).val());
-                }
-            });
-            break;
-        case 'price[]':
-            productFilters.price = [];
-            $("input[name='price[]']").each(function () {
-                if ($(this).is(":checked")) {
-                    productFilters.price.push($(this).val());
-                }
-            });
-            break;
-        case 'country[]':
-            productFilters.country = [];
-            $("input[name='country[]']").each(function () {
-                if ($(this).is(":checked")) {
-                    productFilters.country.push($(this).val());
-                }
-            });
-            break;
-    }
-    filtering(productFilters,filteredArr);
+    var fieldName = $(this).attr('name').replace('[]', ''); 
+    productFilters[fieldName] = [];
+    $("input[name='" + fieldName + "[]']").each(function () {
+        if ($(this).is(":checked")) {
+            productFilters[fieldName].push($(this).val());
+        }
+    });
+    filtering(productFilters, filteredArr);
     checkedFiltersListCreate(productFilters, 'filters-dropdown-menu');
 });
 
