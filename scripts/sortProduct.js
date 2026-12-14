@@ -6,75 +6,75 @@ function Merge(arr, index, by, lowToHigh)
 	var newarr = [];
 	var len = arr.length;
     var i = 0, j = 0;
-	var l = 0, r = index; // l - left, r - right
-	var ls = false;	//ls - left stopped
-	var rs = false;	//rs - right stopped
+	var left = 0, right = index; 
+	var leftStopped = false;	
+	var rightStopped = false;	
 	
-	var dataL;
-	var dataR;
+	var dataLeft;
+	var dataRight;
 
 
     if(lowToHigh == true)
     {
         while (i < len)
         {
-            if(r < len && l < len)
+            if(right < len && left < len)
             {
                 if(by == 0)
                 {
-                    dataL = +arr[l].price;
-                    dataR = +arr[r].price;
+                    dataLeft = +arr[left].price;
+                    dataRight = +arr[right].price;
                 }
                 else if(by == 1)
                 {
-                    dataL = arr[l].name;
-                    dataR = arr[r].name;
+                    dataLeft = arr[left].name;
+                    dataRight = arr[right].name;
                 }
                 else
                 {
-                    dataL = 0;
-                    dataR = 0;
-                    for (var review of arr[l].reviews)
+                    dataLeft = 0;
+                    dataRight = 0;
+                    for (var review of arr[left].reviews)
                     {
-                        dataL += review.assessment/arr[l].comments.length;
+                        dataLeft += review.assessment/arr[left].comments.length;
                     }
-                    for (var review of arr[r].reviews)
+                    for (var review of arr[right].reviews)
                     {
-                        dataR += review.assessment/arr[r].comments.length;
+                        dataRight += review.assessment/arr[right].comments.length;
                     }
                 }
     
                 
             }
                     
-            if ((r >= len || dataR == null || dataL <= dataR || rs) && !ls)
+            if ((right >= len || dataRight == null || dataLeft <= dataRight || rightStopped) && !leftStopped)
             {
-                newarr[i] = arr[l++];
+                newarr[i] = arr[left++];
                 
     
-                if (l % index == 0)
+                if (left % index == 0)
                 {
-                    ls = true;
-                    if (l != len - 1)
-                        l = l + index;
+                    leftStopped = true;
+                    if (left != len - 1)
+                        left = left + index;
                 }
                 i++;
             }
-            else if ((l >= len || dataL == null || dataL >= dataR || ls) && !rs)
+            else if ((left >= len || dataLeft == null || dataLeft >= dataRight || leftStopped) && !rightStopped)
             {
-                newarr[i] = arr[r++];
-                if (r % index == 0)
+                newarr[i] = arr[right++];
+                if (right % index == 0)
                 {
-                    rs = true;
-                    if (r != len - 1)
-                        r = r + index;
+                    rightStopped = true;
+                    if (right != len - 1)
+                        right = right + index;
                 }
                 i++;
             }
-            else if (rs && ls)
+            else if (rightStopped && leftStopped)
             {
-                rs = false;
-                ls = false;
+                rightStopped = false;
+                leftStopped = false;
             }
     
         }
@@ -84,61 +84,61 @@ function Merge(arr, index, by, lowToHigh)
     {
         while (i < len)
         {
-            if(r < len && l < len)
+            if(right < len && left < len)
             {
                 if(by == 0)
                 {
-                    dataL = +arr[l].price;
-                    dataR = +arr[r].price;
+                    dataLeft = +arr[left].price;
+                    dataRight = +arr[right].price;
                 }
                 else if(by == 1)
                 {
-                    dataL = arr[l].name;
-                    dataR = arr[r].name;
+                    dataLeft = arr[left].name;
+                    dataRight = arr[right].name;
                 }
                 else
                 {
-                    dataL = 0;
-                    dataR = 0;
-                    for (var review of arr[l].reviews)
+                    dataLeft = 0;
+                    dataRight = 0;
+                    for (var review of arr[left].reviews)
                     {
-                        dataL += review.assessment/arr[l].comments.length;
+                        dataLeft += review.assessment/arr[left].comments.length;
                     }
-                    for (var review of arr[r].reviews)
+                    for (var review of arr[right].reviews)
                     {
-                        dataR += review.assessment/arr[r].comments.length;
+                        dataRight += review.assessment/arr[right].comments.length;
                     }
                 }
             }
                     
-            if ((r >= len || dataR == null || dataL >= dataR || rs) && !ls)
+            if ((right >= len || dataRight == null || dataLeft >= dataRight || rightStopped) && !leftStopped)
             {
-                newarr[i] = arr[l++];
+                newarr[i] = arr[left++];
                 
     
-                if (l % index == 0)
+                if (left % index == 0)
                 {
-                    ls = true;
-                    if (l != len - 1)
-                        l = l + index;
+                    leftStopped = true;
+                    if (left != len - 1)
+                        left = left + index;
                 }
                 i++;
             }
-            else if ((l >= len || dataL == null || dataL <= dataR || ls) && !rs)
+            else if ((left >= len || dataLeft == null || dataLeft <= dataRight || leftStopped) && !rightStopped)
             {
-                newarr[i] = arr[r++];
-                if (r % index == 0)
+                newarr[i] = arr[right++];
+                if (right % index == 0)
                 {
-                    rs = true;
-                    if (r != len - 1)
-                        r = r + index;
+                    rightStopped = true;
+                    if (right != len - 1)
+                        right = right + index;
                 }
                 i++;
             }
-            else if (rs && ls)
+            else if (rightStopped && leftStopped)
             {
-                rs = false;
-                ls = false;
+                rightStopped = false;
+                leftStopped = false;
             }
     
         }
