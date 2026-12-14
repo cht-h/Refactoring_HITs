@@ -163,7 +163,7 @@ function MergeSort(array, by, lowToHigh = true)
 		i *= 2;
 	}
 
-    cardList(array);//  <====  пример вызова функции вывода элементов
+    cardList(array);
 
 	return array;
 }

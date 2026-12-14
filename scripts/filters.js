@@ -1,6 +1,5 @@
 include("./scripts/localStorage.js");
 
-//filteringReset - функция для сброса фильтров
 function filteringReset() {
     filteredArr=catalog;
     cardListCreate(filteredArr, 'productCard', productsOnPage);
@@ -44,7 +43,6 @@ function checkedFiltersListCreate(filters, checkedList) {
     $('.filter_count p').text(count);
 }
 
-//filtering - функция для фильтрации
 function filtering(filter, filterArr) {
     filterArr = [];
     for (var item of catalog) {
