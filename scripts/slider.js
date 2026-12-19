@@ -1,205 +1,154 @@
 setTimeout(init2slider('id66', 'id66b', 'id661', 'id662', 'id66i1', 'id66i2'), 0);
 
-function init2slider(idX, btwX, btn1X, btn2X, input1, input2) {
-    var slider = document.getElementById(idX);
-    var between = document.getElementById(btwX); 
-    var button1 = document.getElementById(btn1X);
-    var button2 = document.getElementById(btn2X);   
-    var inpt1 = document.getElementById(input1); 
-    var inpt2 = document.getElementById(input2); 
-  	
-            var min=inpt1.min;
-  					var max=inpt1.max;
-    
-    var sliderCoords = getCoords(slider);
+function getCoords(elem) {
+    var box = elem.getBoundingClientRect();
+    return {
+        top: box.top + pageYOffset,
+        left: box.left + pageXOffset
+    };
+}
+
+function getBetweenRange(left1, left2) {
+    if (left1 > left2) {
+        return { min: left2, max: left1 };
+    }
+    return { min: left1, max: left2 };
+}
+
+function setInitialLayout(slider, between, button1, button2, inpt1, inpt2, min, max) {
     button1.style.marginLeft = '0px';
-    button2.style.marginLeft = (slider.offsetWidth-button1.offsetWidth) + '230px';
-    between.style.width = (slider.offsetWidth-button1.offsetWidth) + 'px';
+    button2.style.marginLeft = (slider.offsetWidth - button1.offsetWidth) + '230px';
+    between.style.width = (slider.offsetWidth - button1.offsetWidth) + 'px';
     inpt1.value = min;
     inpt2.value = max;
+}
 
-    inpt1.onchange= function(evt)
-    {
-    	if (parseInt(inpt1.value) < min)
-    		inpt1.value = min;
-    	if (parseInt(inpt1.value) > max)
-    		inpt1.value = max;
-    	if (parseInt(inpt1.value) > parseInt(inpt2.value))
-      {
-      	var temp = inpt1.value;
-    		inpt1.value = inpt2.value;
-    		inpt2.value = temp;
-      }
-      
-      
-        var sliderCoords = getCoords(slider);
-        var per1 = parseInt(inpt1.value-min)*100/(max-min);
-        var per2 = parseInt(inpt2.value-min)*100/(max-min);
-        var left1 = per1*(slider.offsetWidth-button1.offsetWidth)/100;
-        var left2 = per2*(slider.offsetWidth-button1.offsetWidth)/100;
-        
-            button1.style.marginLeft = left1 + 'px'; 
-            button2.style.marginLeft = left2 + 'px';
-            
-            if (left1 > left2)
-              {
-                between.style.width = (left1-left2) + 'px';
-                between.style.marginLeft = left2 + 'px';
-              }
-            else
-              {
-                between.style.width = (left2-left1) + 'px';
-                between.style.marginLeft = left1 + 'px';  
-              }
-    };
-    inpt2.onchange= function(evt)
-    {
-    	if (parseInt(inpt2.value) < min)
-    		inpt2.value = min;
-    	if (parseInt(inpt2.value) > max)
-    		inpt2.value = max;
-    	if (parseInt(inpt1.value) > parseInt(inpt2.value))
-      {
-      	var temp = inpt1.value;
-    		inpt1.value = inpt2.value;
-    		inpt2.value = temp;
-      }
-      
-        var sliderCoords = getCoords(slider);
-        var per1 = parseInt(inpt1.value-min)*100/(max-min);
-        var per2 = parseInt(inpt2.value-min)*100/(max-min);
-        var left1 = per1*(slider.offsetWidth-button1.offsetWidth)/100;
-        var left2 = per2*(slider.offsetWidth-button1.offsetWidth)/100;
-        
-            button1.style.marginLeft = left1 + 'px'; 
-            button2.style.marginLeft = left2 + 'px';
-            
-            if (left1 > left2)
-              {
-                between.style.width = (left1-left2) + 'px';
-                between.style.marginLeft = left2 + 'px';
-              }
-            else
-              {
-                between.style.width = (left2-left1) + 'px';
-                between.style.marginLeft = left1 + 'px';  
-              }
-    };
-  
-    button1.onmousedown = function(evt) {       
-        var sliderCoords = getCoords(slider);
-        var betweenCoords = getCoords(between); 
-        var buttonCoords1 = getCoords(button1);
-        var buttonCoords2 = getCoords(button2);
-        var shiftX2 = evt.pageX - buttonCoords2.left; 
-        var shiftX1 = evt.pageX - buttonCoords1.left;
-      
-        document.onmousemove = function(evt) {
-            var left1 = evt.pageX - shiftX1 - sliderCoords.left;
-            var right1 = slider.offsetWidth - button1.offsetWidth;
-            if (left1 < 0) left1 = 0;
-            if (left1 > right1) left1 = right1;
-            button1.style.marginLeft = left1 + 'px';  
-            
-            
-    				shiftX2 = evt.pageX - buttonCoords2.left; 
-            var left2 = evt.pageX - shiftX2 - sliderCoords.left;
-            var right2 = slider.offsetWidth - button2.offsetWidth;
-            if (left2 < 0) left2 = 0;
-            if (left2 > right2) left2 = right2;            
-             
-                var per_min = 0;
-                var per_max = 0;
-            if (left1 > left2)
-              {
-                between.style.width = (left1-left2) + 'px';
-                between.style.marginLeft = left2 + 'px';
-                 
-                per_min = left2*100/(slider.offsetWidth-button1.offsetWidth);
-                per_max = left1*100/(slider.offsetWidth-button1.offsetWidth);
-              }
-            else
-              {
-                between.style.width = (left2-left1) + 'px';
-                between.style.marginLeft = left1 + 'px';                
-                
-                per_min = left1*100/(slider.offsetWidth-button1.offsetWidth);
-                per_max = left2*100/(slider.offsetWidth-button1.offsetWidth);
-              }
-                inpt1.value= (parseInt(min)+Math.round((max-min)*per_min/100));
-                inpt2.value= (parseInt(min)+Math.round((max-min)*per_max/100)); 
-        
-        };
-        document.onmouseup = function() {
-            document.onmousemove = document.onmouseup = null;
-        };
-        return false;
-    };
-    
-  button2.onmousedown = function(evt) {       
-        var sliderCoords = getCoords(slider);
-        var betweenCoords = getCoords(between); 
-        var buttonCoords1 = getCoords(button1);
-        var buttonCoords2 = getCoords(button2);
-        var shiftX2 = evt.pageX - buttonCoords2.left; 
-        var shiftX1 = evt.pageX - buttonCoords1.left;
-      
-        document.onmousemove = function(evt) {
-            var left2 = evt.pageX - shiftX2 - sliderCoords.left;
-            var right2 = slider.offsetWidth - button2.offsetWidth;
-            if (left2 < 0) left2 = 0;
-            if (left2 > right2) left2 = right2;
-            button2.style.marginLeft = left2 + 'px';                      
-          
-          
-            shiftX1 = evt.pageX - buttonCoords1.left; 
-            var left1 = evt.pageX - shiftX1 - sliderCoords.left;
-            var right1 = slider.offsetWidth - button1.offsetWidth;  
-            if (left1 < 0) left1 = 0;
-            if (left1 > right1) left1 = right1;                      
-             
-                var per_min = 0;
-                var per_max = 0;
-                
-            if (left1 > left2)
-              {
-                between.style.width = (left1-left2) + 'px';
-                between.style.marginLeft = left2 + 'px';
-                per_min = left2*100/(slider.offsetWidth-button1.offsetWidth);
-                per_max = left1*100/(slider.offsetWidth-button1.offsetWidth);
-              }
-            else
-              {
-                between.style.width = (left2-left1) + 'px';
-                between.style.marginLeft = left1 + 'px';
-                per_min = left1*100/(slider.offsetWidth-button1.offsetWidth);
-                per_max = left2*100/(slider.offsetWidth-button1.offsetWidth);
-              }
-                inpt1.value= (parseInt(min)+Math.round((max-min)*per_min/100));
-                inpt2.value= (parseInt(min)+Math.round((max-min)*per_max/100)); 
-            
-        };
-        document.onmouseup = function() {
-            document.onmousemove = document.onmouseup = null;
-        };
-        return false;
-    };
-    
-    button1.ondragstart = function() {
-        return false;
-    };
-    button2.ondragstart = function() {
-        return false;
+function updateSliderVisual(button1, button2, between, left1, left2) {
+    button1.style.marginLeft = left1 + 'px';
+    button2.style.marginLeft = left2 + 'px';
+
+    var range = getBetweenRange(left1, left2);
+    between.style.width = (range.max - range.min) + 'px';
+    between.style.marginLeft = range.min + 'px';
+}
+
+function updateInputsFromSlider(slider, button1, inpt1, inpt2, min, max, left1, left2) {
+    var range = getBetweenRange(left1, left2);
+    var width = slider.offsetWidth - button1.offsetWidth;
+    var per_min = range.min * 100 / width;
+    var per_max = range.max * 100 / width;
+
+    inpt1.value = (parseInt(min) + Math.round((max - min) * per_min / 100));
+    inpt2.value = (parseInt(min) + Math.round((max - min) * per_max / 100));
+}
+
+function clampInputValue(value, min, max) {
+    if (parseInt(value) < min) return min;
+    if (parseInt(value) > max) return max;
+    return value;
+}
+
+function normalizeInputPair(inpt1, inpt2) {
+    if (parseInt(inpt1.value) > parseInt(inpt2.value)) {
+        var temp = inpt1.value;
+        inpt1.value = inpt2.value;
+        inpt2.value = temp;
+    }
+}
+
+function applyInputChange(slider, button1, button2, between, inpt1, inpt2, min, max) {
+    inpt1.value = clampInputValue(inpt1.value, min, max);
+    inpt2.value = clampInputValue(inpt2.value, min, max);
+    normalizeInputPair(inpt1, inpt2);
+
+    var per1 = parseInt(inpt1.value - min) * 100 / (max - min);
+    var per2 = parseInt(inpt2.value - min) * 100 / (max - min);
+    var left1 = per1 * (slider.offsetWidth - button1.offsetWidth) / 100;
+    var left2 = per2 * (slider.offsetWidth - button1.offsetWidth) / 100;
+
+    updateSliderVisual(button1, button2, between, left1, left2);
+}
+
+function clampLeft(left, slider, button) {
+    var right = slider.offsetWidth - button.offsetWidth;
+    if (left < 0) left = 0;
+    if (left > right) left = right;
+    return left;
+}
+
+function dragButton(evt, slider, button1, button2, between, inpt1, inpt2, min, max, shiftX1, shiftX2, buttonCoords1, buttonCoords2, sliderCoords, isFirst) {
+    var draggedButton = isFirst ? button1 : button2;
+    var draggedShift = isFirst ? shiftX1 : shiftX2;
+    var draggedLeft = evt.pageX - draggedShift - sliderCoords.left;
+    draggedLeft = clampLeft(draggedLeft, slider, draggedButton);
+    draggedButton.style.marginLeft = draggedLeft + 'px';
+
+    var otherShift = isFirst ? shiftX2 : shiftX1;
+    var otherCoords = isFirst ? buttonCoords2 : buttonCoords1;
+    var otherButton = isFirst ? button2 : button1;
+    var otherShiftX = evt.pageX - otherCoords.left;
+    var otherLeft = evt.pageX - otherShiftX - sliderCoords.left;
+    otherLeft = clampLeft(otherLeft, slider, otherButton);
+
+    var left1 = isFirst ? draggedLeft : otherLeft;
+    var left2 = isFirst ? otherLeft : draggedLeft;
+
+    updateSliderVisual(button1, button2, between, left1, left2);
+    updateInputsFromSlider(slider, button1, inpt1, inpt2, min, max, left1, left2);
+}
+
+function startDrag(evt, slider, button1, button2, between, inpt1, inpt2, min, max, isFirst) {
+    var sliderCoords = getCoords(slider);
+    var buttonCoords1 = getCoords(button1);
+    var buttonCoords2 = getCoords(button2);
+    var shiftX2 = evt.pageX - buttonCoords2.left;
+    var shiftX1 = evt.pageX - buttonCoords1.left;
+
+    document.onmousemove = function(evt) {
+        dragButton(evt, slider, button1, button2, between, inpt1, inpt2, min, max, shiftX1, shiftX2, buttonCoords1, buttonCoords2, sliderCoords, isFirst);
     };
 
-    function getCoords(elem) {
-        var box = elem.getBoundingClientRect();
-        return {
-            top: box.top + pageYOffset,
-            left: box.left + pageXOffset
-        };
-    }   
-   
+    document.onmouseup = function() {
+        document.onmousemove = document.onmouseup = null;
+    };
+
+    return false;
+}
+
+function preventDragStart() {
+    return false;
+}
+
+function init2slider(idX, btwX, btn1X, btn2X, input1, input2) {
+    var slider = document.getElementById(idX);
+    var between = document.getElementById(btwX);
+    var button1 = document.getElementById(btn1X);
+    var button2 = document.getElementById(btn2X);
+    var inpt1 = document.getElementById(input1);
+    var inpt2 = document.getElementById(input2);
+
+    var min = inpt1.min;
+    var max = inpt1.max;
+
+    setInitialLayout(slider, between, button1, button2, inpt1, inpt2, min, max);
+
+    function onInputChange() {
+        applyInputChange(slider, button1, button2, between, inpt1, inpt2, min, max);
+    }
+
+    inpt1.onchange = onInputChange;
+    inpt2.onchange = onInputChange;
+
+    button1.onmousedown = function(evt) {
+        return startDrag(evt, slider, button1, button2, between, inpt1, inpt2, min, max, true);
+    };
+
+    button2.onmousedown = function(evt) {
+        return startDrag(evt, slider, button1, button2, between, inpt1, inpt2, min, max, false);
+    };
+
+    button1.ondragstart = preventDragStart;
+    button2.ondragstart = preventDragStart;
 }
 
 // крестик для input
