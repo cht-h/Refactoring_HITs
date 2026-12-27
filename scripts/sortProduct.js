@@ -1,5 +1,5 @@
 include("./scripts/output.js");
-
+include("./scripts/price.js");
 
 function Merge(arr, index, by, lowToHigh)
 {
@@ -57,7 +57,7 @@ function getSortValue(item, by)
 {
 	if (by == 0)
 	{
-		return +item.price;
+		return new Price(item.price).amount;
 	}
 	if (by == 1)
 	{

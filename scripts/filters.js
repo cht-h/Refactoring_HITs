@@ -1,4 +1,5 @@
 include("./scripts/localStorage.js");
+include("./scripts/price.js");
 
 function filteringReset() {
     filteredArr=catalog;
@@ -47,7 +48,7 @@ function filtering(filter, filterArr) {
     filterArr = [];
     for (var item of catalog) {
         if ((filter.gender.length != 0) && (filter.gender.includes(item.gender) == false)) continue;
-        if ((filter.price.length != 0) && ((parseInt(item.price,10) < filter.price[0]) || (parseInt(item.price,10) > filter.price[1]))) continue;
+        if ((filter.price.length != 0) && (new Price(item.price).isOutside(filter.price[0], filter.price[1]))) continue;
         if ((filter.brand.length != 0) && (filter.brand.includes(item.brand) == false)) continue;
         if ((filter.country.length != 0) && (filter.country.includes(item.country) == false)) continue;
         if ((filter.material.length != 0) && (filter.material.includes(item.material) == false)) continue;
@@ -80,24 +81,12 @@ function sortCardList(sort, productList) {
     switch(sort) {
         case 'asc':
             productList.sort(function (a, b) {
-                if (parseInt(a.price) > parseInt(b.price)) {
-                    return 1;
-                }
-                if (parseInt(a.price) < parseInt(b.price)) {
-                    return -1;
-                }
-                return 0;
+                return new Price(a.price).compareTo(new Price(b.price));
             });
             break;
         case 'desc':
             productList.sort(function (a, b) {
-                if (parseInt(a.price) < parseInt(b.price)) {
-                    return 1;
-                }
-                if (parseInt(a.price) > parseInt(b.price)) {
-                    return -1;
-                }
-                return 0;
+                return new Price(b.price).compareTo(new Price(a.price));
             });
             break;
         case 'brand':
